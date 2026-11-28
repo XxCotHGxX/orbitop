@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .live/
 .directory
+
+# makepkg output in packaging/aur
+packaging/aur/src/
+packaging/aur/pkg/
+packaging/aur/*.tar.*

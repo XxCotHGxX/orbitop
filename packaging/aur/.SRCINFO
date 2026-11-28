@@ -1,0 +1,21 @@
+pkgbase = orbitop
+	pkgdesc = Live system monitor wallpaper for KDE Plasma 6: CPU, GPU, memory, disks, network
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/XxCotHGxX/orbitop
+	arch = any
+	license = MIT
+	license = OFL-1.1
+	depends = kirigami
+	depends = libplasma
+	depends = plasma-workspace
+	depends = plasma5support
+	depends = python
+	depends = qt6-declarative
+	depends = qt6-webengine
+	optdepends = hwdata: graphics card model names
+	optdepends = nvidia-utils: readings for NVIDIA GPUs
+	source = orbitop-1.0.0.tar.gz::https://github.com/XxCotHGxX/orbitop/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = e7f360ec61b35d8b28412f3a4a12083dd213f4df99b3d481242f84452db78050
+
+pkgname = orbitop
