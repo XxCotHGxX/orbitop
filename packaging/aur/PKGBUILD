@@ -1,12 +1,12 @@
 # Maintainer: Plethora Solutions LLC <REPLACE_WITH_CONTACT_EMAIL>
-# Before publishing: set url to the real repository, tag v$pkgver there, then run
+# Before publishing: push a v$pkgver tag to the repository, then run
 #   updpkgsums && makepkg --printsrcinfo > .SRCINFO
 pkgname=orbitop
 pkgver=1.0.0
 pkgrel=1
 pkgdesc='Live system monitor wallpaper for KDE Plasma 6: CPU threads, GPU, memory, storage, network, processes'
 arch=('any')
-url='https://github.com/REPLACE_WITH_OWNER/orbitop'
+url='https://github.com/XxCotHGxX/orbitop'
 license=('MIT')
 depends=('python' 'qt6-webengine' 'plasma5support' 'plasma-workspace')
 optdepends=('nvidia-utils: readings for NVIDIA GPUs')

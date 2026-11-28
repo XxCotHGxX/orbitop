@@ -154,8 +154,8 @@ notices its files changed and restarts.
 - **It names a missing package**: install it, then log out and back in.
 - **A page you can't see**: <http://127.0.0.1:47820/api/clients> lists every connected dashboard
   with its frame rate, WebGL renderer and any JavaScript errors.
-- **The Graphics panel says no GPU was found**: open an issue with the output of
-  `ls -l /sys/class/drm/*/device/driver`.
+- **The Graphics panel says no GPU was found**: [open an issue](https://github.com/XxCotHGxX/orbitop/issues)
+  with the output of `ls -l /sys/class/drm/*/device/driver`.
 
 ## License
 
