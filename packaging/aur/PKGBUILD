@@ -1,0 +1,21 @@
+# Maintainer: Plethora Solutions LLC <REPLACE_WITH_CONTACT_EMAIL>
+# Before publishing: set url to the real repository, tag v$pkgver there, then run
+#   updpkgsums && makepkg --printsrcinfo > .SRCINFO
+pkgname=orbitop
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Live system monitor wallpaper for KDE Plasma 6: CPU threads, GPU, memory, storage, network, processes'
+arch=('any')
+url='https://github.com/REPLACE_WITH_OWNER/orbitop'
+license=('MIT')
+depends=('python' 'qt6-webengine' 'plasma5support' 'plasma-workspace')
+optdepends=('nvidia-utils: readings for NVIDIA GPUs')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$pkgname-$pkgver"
+  ./build.sh --stage "$pkgdir/usr/share/plasma/wallpapers/orbitop"
+  install -Dm644 packaging/orbitop.service "$pkgdir/usr/lib/systemd/user/orbitop.service"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbitop</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+  <script>
+    // If the dashboard's code failed to load (say the server restarted halfway through), try again.
+    setTimeout(function () { if (!window.orbitop) location.reload(); }, 8000);
+  </script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <div id="app" class="offline">
+    <header id="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle class="ring" cx="20" cy="20" r="18.5"/>
+          <circle class="ring inner" cx="20" cy="20" r="10.5"/>
+          <g class="orbit"><circle class="sat" cx="20" cy="1.5" r="1.9"/></g>
+          <circle class="core" cx="20" cy="20" r="3.6"/>
+        </svg>
+        <div class="brand-text">
+          <div class="wordmark">Orbitop<span class="status off" id="status"></span></div>
+          <div class="host" id="host">connecting to telemetry…</div>
+        </div>
+      </div>
+      <div class="vitals" id="vitals"></div>
+      <div class="clock">
+        <div class="time" id="time">--:--</div>
+        <div class="date"><span id="date"></span><span id="uptime"></span></div>
+      </div>
+    </header>
+
+    <main id="grid">
+      <section class="mod" id="mem" style="--accent: var(--mem)">
+        <div class="mod-h"><span class="label">Memory</span><span class="sub" id="mem-sub"></span><span class="right" id="mem-right"></span></div>
+        <div class="mod-b mem-b">
+          <div class="mem-head">
+            <div class="big"><span id="mem-used">—</span><span class="unit">GiB</span></div>
+            <div class="mem-meta">
+              <div><span class="mv" id="mem-pct">—</span><span class="k">in use</span></div>
+              <div><span class="mv dim" id="mem-avail">—</span><span class="k">available</span></div>
+            </div>
+          </div>
+          <div class="canvas-box waffle"><canvas id="mem-waffle"></canvas></div>
+          <div class="legend" id="mem-legend"></div>
+          <div class="swap">
+            <span class="k">Swap</span>
+            <div class="bar"><i id="swap-fill"></i></div>
+            <span class="s" id="swap-v">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mod" id="cpu" style="--accent: var(--cpu)">
+        <div class="mod-h"><span class="label">Processor</span><span class="sub" id="cpu-sub"></span><span class="right" id="cpu-key"></span></div>
+        <div class="mod-b cpu-b">
+          <canvas id="cpu-radar"></canvas>
+          <div class="radar-center">
+            <div class="big"><span id="cpu-pct">—</span><span class="unit">%</span></div>
+            <div class="radar-cap" id="cpu-split"></div>
+          </div>
+          <div class="side left" id="cpu-side-p" hidden><div class="k">P-cores</div><div class="v" id="cpu-p">—</div></div>
+          <div class="side right" id="cpu-side-e" hidden><div class="k">E-cores</div><div class="v" id="cpu-e">—</div></div>
+          <div class="corner tl"><div class="k">Frequency</div><div class="v" id="cpu-freq">—</div><div class="s" id="cpu-freq-s"></div></div>
+          <div class="corner tr"><div class="k">Package</div><div class="v" id="cpu-temp">—</div><div class="s" id="cpu-temp-s"></div></div>
+          <div class="corner bl"><div class="k" id="cpu-power-k">Power</div><div class="v" id="cpu-power">—</div><div class="s" id="cpu-power-s"></div></div>
+          <div class="corner br"><div class="k">Load</div><div class="v" id="cpu-load">—</div><div class="s" id="cpu-load-s"></div></div>
+        </div>
+      </section>
+
+      <section class="mod" id="gpu" style="--accent: var(--gpu)">
+        <div class="mod-h"><span class="label">Graphics</span><span class="sub" id="gpu-sub"></span><span class="right" id="gpu-right"></span></div>
+        <div class="gpu-empty">No GPU found<small>Orbitop reads NVIDIA cards through the driver's NVML library, and AMD, Intel and most other GPUs through the kernel.</small></div>
+        <div class="mod-b gpu-b">
+          <div class="gpu-top">
+            <div class="rings">
+              <canvas id="gpu-rings"></canvas>
+              <div class="ring-center"><div class="big"><span id="gpu-util">—</span><span class="unit">%</span></div><div class="k" id="gpu-util-k">load</div></div>
+            </div>
+            <div class="gpu-legend">
+              <div class="lrow" style="--c: var(--ring-1)"><i></i><span class="k">Load</span><span class="lv" id="gpu-l-util">—</span></div>
+              <div class="lrow" style="--c: var(--ring-2)"><i></i><span class="k">VRAM</span><span class="lv" id="gpu-l-vram">—</span></div>
+              <div class="lrow" style="--c: var(--ring-3)"><i></i><span class="k">Power</span><span class="lv" id="gpu-l-power">—</span></div>
+              <div class="gstats" id="gpu-stats"></div>
+            </div>
+          </div>
+          <div class="canvas-box spark"><canvas id="gpu-spark"></canvas></div>
+          <div class="vram" id="vram">
+            <div class="vram-h"><span class="k" id="vram-title">VRAM by process</span><span class="s" id="vram-total"></span></div>
+            <div class="canvas-box vram-cells"><canvas id="vram-waffle"></canvas></div>
+            <div class="legend compact" id="vram-legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mod" id="disk" style="--accent: var(--disk)">
+        <div class="mod-h"><span class="label">Storage</span><span class="sub" id="disk-sub"></span><span class="right" id="disk-right"></span></div>
+        <div class="mod-b disk-b" id="drives"></div>
+      </section>
+
+      <section class="mod" id="net" style="--accent: var(--net)">
+        <div class="mod-h"><span class="label">Network</span><span class="sub" id="net-sub"></span><span class="right" id="net-right"></span></div>
+        <div class="mod-b net-b">
+          <div class="net-rates">
+            <div class="rate down"><span class="arrow">↓</span><span class="big" id="net-down">—</span><span class="ru" id="net-down-u"></span></div>
+            <div class="rate up"><span class="arrow">↑</span><span class="big" id="net-up">—</span><span class="ru" id="net-up-u"></span></div>
+            <div class="rate-peak s" id="net-peak"></div>
+          </div>
+          <div class="canvas-box wave"><canvas id="net-wave"></canvas></div>
+          <div class="ifaces" id="ifaces"></div>
+        </div>
+      </section>
+
+      <section class="mod" id="procs" style="--accent: var(--proc)">
+        <div class="mod-h"><span class="label">Processes</span><span class="sub" id="proc-sub"></span><span class="right" id="proc-right"></span></div>
+        <div class="mod-b proc-b">
+          <div class="phead"><span>app</span><span>cpu</span><span>memory</span></div>
+          <div class="plist" id="plist"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

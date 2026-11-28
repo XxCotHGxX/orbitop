@@ -1,0 +1,27 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Plethora Solutions LLC"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "A live system monitor as your wallpaper: every CPU thread, the GPU, memory, storage, network and the busiest apps.",
+        "Icon": "utilities-system-monitor",
+        "Id": "orbitop",
+        "License": "MIT",
+        "Name": "Orbitop",
+        "Version": "1.0.0"
+    },
+    "Keywords": [
+        "system monitor",
+        "cpu",
+        "gpu",
+        "live",
+        "animated",
+        "dashboard"
+    ],
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

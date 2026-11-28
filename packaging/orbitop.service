@@ -1,0 +1,16 @@
+# Optional: keeps the Orbitop telemetry server running for your whole session, so the dashboard
+# is always at http://127.0.0.1:47820/ in a browser. The wallpaper doesn't need it; it starts the
+# server by itself. Enable with:  systemctl --user enable --now orbitop
+[Unit]
+Description=Orbitop telemetry server (dashboard at http://127.0.0.1:47820/)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/share/plasma/wallpapers/orbitop/contents/server/orbitop.py
+Restart=on-failure
+RestartSec=3
+Nice=10
+
+[Install]
+WantedBy=graphical-session.target

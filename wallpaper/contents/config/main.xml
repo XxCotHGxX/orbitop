@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+
+    <group name="General">
+        <entry name="Url" type="String">
+            <label>Address of the Orbitop telemetry server</label>
+            <default>http://127.0.0.1:47820/</default>
+        </entry>
+        <entry name="TopInset" type="Int">
+            <label>Extra top margin in pixels (for a top panel)</label>
+            <default>0</default>
+        </entry>
+        <entry name="BottomInset" type="Int">
+            <label>Extra bottom margin in pixels (for a bottom panel)</label>
+            <default>60</default>
+        </entry>
+        <entry name="Fps" type="Int">
+            <label>Repaint rate of the dashboard (graphs and background use a fraction of it)</label>
+            <default>30</default>
+        </entry>
+        <entry name="Gpu" type="Int">
+            <label>Which GPU the Graphics panel shows (0 = the biggest)</label>
+            <default>0</default>
+        </entry>
+        <entry name="Private" type="Bool">
+            <label>Hide the host name and IP addresses (for screenshots)</label>
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>
