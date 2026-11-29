@@ -65,7 +65,14 @@ Then pick one way to install:
 
 - **From Plasma**: right-click the desktop, open *Configure Desktop and Wallpaper…*, click
   *Get New Plugins…*, search for **Orbitop**, then choose it as the wallpaper type.
-- **Arch (AUR)**: `paru -S orbitop` (or `yay -S orbitop`), then choose Orbitop as the wallpaper type.
+- **Arch**: the AUR package isn't up yet. Until it is, build the same package from this repository
+  (needs `base-devel`), then choose Orbitop as the wallpaper type:
+
+  ```bash
+  git clone https://github.com/XxCotHGxX/orbitop
+  cd orbitop/packaging/aur && makepkg -si
+  ```
+
 - **From this repository**:
 
   ```bash
